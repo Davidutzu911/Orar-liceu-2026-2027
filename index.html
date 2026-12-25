@@ -47,6 +47,12 @@ body.daria #hero{background:linear-gradient(135deg,#e0357f,#7b2cbf)}
 #hero .mut{color:#fff}
 #emoji{font-size:3.2rem}
 @media(prefers-reduced-motion:reduce){#home a{transition:none}}
+#note select,#note input{font:inherit;padding:10px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-width:0}
+#adauga{display:grid;grid-template-columns:1fr 70px 80px;gap:6px;margin-bottom:8px}
+#note li{flex-wrap:wrap;align-items:center;gap:8px}
+#note li>span{flex:1;min-width:140px}
+#note li button{padding:4px 12px}
+#gcal{display:block;margin-top:20px;padding:14px;border-radius:10px;background:var(--green);color:var(--on);text-align:center;font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
@@ -67,6 +73,13 @@ body.daria #hero{background:linear-gradient(135deg,#e0357f,#7b2cbf)}
 <h2>Următoarele zile libere</h2>
 <ul id="free"></ul>
 <p class="mut">Ora afișată este ora României. Vacanța din februarie este cea anunțată pentru Ilfov; verifică la diriginte dacă apar schimbări.</p>
+<a id="gcal" target="_blank" rel="noopener" hidden>Abonează-te în Google Calendar</a>
+<section id="note" hidden>
+<h2>Notele mele</h2>
+<div id="adauga"><select id="materie" aria-label="Materia"></select><input id="nota" type="number" min="1" max="10" inputmode="numeric" placeholder="Nota" aria-label="Nota"><button id="pune">Adaugă</button></div>
+<ul id="lista"></ul>
+<p class="mut" id="stare">Notele noi se trec manual și se salvează în acest browser. Apasă pe o notă de două ori ca să o ștergi.</p>
+</section>
 </main>
 <script>
 // ORARUL: modifică aici dacă se schimbă
@@ -136,9 +149,43 @@ function tick(){
   [...$("days").children].forEach((b,i)=>b.setAttribute("aria-pressed",ales===i+1));
   $("list").innerHTML=ORAR[ales].map((m,i)=>`<li class="${scoala&&ales===t.zi&&i===live?"live":""}"><time>${ORE[i][0]}–${ORE[i][1]}</time><span>${m}</span></li>`).join("");
 }
+const MATERII=[...new Set(Object.values(DAVID).flat().flatMap(m=>m.split(" / ")).map(m=>m.replace(/ \((T|LT)\)$/,"")))].sort((a,b)=>a.localeCompare(b,"ro"));
+MATERII.push("Purtare");
+MATERII.forEach(m=>$("materie").add(new Option(m,m)));
+// Note de pe fișa din EDUS
+let note={"Limba română":[7,8],"Limba engleză":[10,10],"Limba franceză":[8],"Matematică":[9],"Fizică":[10,8],"Biologie":[8],"Istorie":[9],"Geografie":[6],"Educație pentru societate":[8],"Educație fizică și sport":[9,10],"TIC":[10,8],"Educație muzicală":[10,10],"Educație vizuală":[10],"M1 Inițiere în contabilitate":[9,6],"M2 Economia firmei":[10,9,10],"M3 Fundamentele calității":[8],"Purtare":[10]};
+try{note=JSON.parse(localStorage.getItem("note-david-2"))||note}catch(e){}
+function salveaza(){
+  try{localStorage.setItem("note-david-2",JSON.stringify(note))}
+  catch(e){$("stare").textContent="Browserul nu permite salvarea. Notele dispar la închidere."}
+  scrie();
+}
+function scrie(){
+  $("lista").innerHTML="";
+  MATERII.filter(m=>note[m]&&note[m].length).forEach(m=>{
+    const li=document.createElement("li"),n=document.createElement("span"),med=note[m].reduce((a,b)=>a+b,0)/note[m].length;
+    n.textContent=`${m}: media ${med.toFixed(2)}`;li.append(n);
+    note[m].forEach((v,i)=>{
+      const b=document.createElement("button");b.textContent=v;
+      b.onclick=()=>{if(b.textContent==="Șterg?"){note[m].splice(i,1);salveaza()}else{b.textContent="Șterg?";setTimeout(()=>b.textContent=v,3000)}};
+      li.append(b);
+    });
+    $("lista").append(li);
+  });
+  if(!$("lista").children.length)$("lista").innerHTML="<li>Nicio notă încă. Adaugă prima notă.</li>";
+}
+$("pune").onclick=()=>{
+  const v=Number($("nota").value),m=$("materie").value;
+  if(!Number.isInteger(v)||v<1||v>10){$("nota").focus();return}
+  (note[m]=note[m]||[]).push(v);$("nota").value="";salveaza();
+};
+scrie();
 function arata(){
   const k=location.hash.slice(1),e=ELEVI[k];
-  $("home").hidden=!!e;$("app").hidden=!e;
+  $("note").hidden=k!=="david";
+  // butonul apare doar pe site-ul de pe GitHub Pages, unde există și fișierul .ics
+  $("gcal").hidden=k!=="david"||!location.hostname.endsWith(".github.io");
+  if(!$("gcal").hidden)$("gcal").href="https://calendar.google.com/calendar/r?cid="+encodeURIComponent(new URL("orar-david.ics",location.href).href.replace(/^https:/,"webcal:"));$("home").hidden=!!e;$("app").hidden=!e;
   document.body.classList.toggle("daria",k==="daria");
   if(e){$("titlu").textContent=e[0];$("clasa").textContent=e[1];ORAR=e[2];azi="";tick();
     const h=acum().m/60;
