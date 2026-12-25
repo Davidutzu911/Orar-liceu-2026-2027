@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orar David și Daria</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef3ee;--card:#fff;--ink:#14261c;--mut:#566b5e;--line:#cfdcd2;--green:#12703a;--on:#fff;--hi:#ffe27a}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1d15;--card:#172a1f;--ink:#eaf3ec;--mut:#9db4a5;--line:#2c4436;--green:#6ed694;--on:#0f1d15;--hi:#5c4b0c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:20px 16px 40px}
+h1{margin:0;font-size:1.5rem}h2{font-size:1.15rem;margin:28px 0 8px}
+.mut{color:var(--mut)}
+#clock{font-size:3rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--green);line-height:1.1;margin-top:12px}
+#now{background:var(--hi);border-radius:10px;padding:12px;margin:12px 0;font-weight:600}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:16px 0 8px}
+button{font:inherit;font-weight:700;padding:10px 0;border:2px solid var(--green);border-radius:8px;background:none;color:var(--green);cursor:pointer}
+button[aria-pressed=true]{background:var(--green);color:var(--on)}
+ol,ul{list-style:none;margin:0;padding:0;background:var(--card);border-radius:12px}
+li{display:flex;gap:14px;padding:11px 14px;border-bottom:1px solid var(--line)}
+li:last-child{border:0}
+li time{min-width:96px;color:var(--mut);font-variant-numeric:tabular-nums}
+li.live{background:var(--hi);font-weight:700}
+body.daria{--bg:#fdeef7;--card:#fff;--ink:#3b1147;--mut:#80558c;--line:#efcbe4;--green:#8b2fc9;--on:#fff;--hi:#ffc4e3}
+@media(prefers-color-scheme:dark){body.daria{--bg:#1f0c29;--card:#321440;--ink:#fbe9ff;--mut:#d3a9dd;--line:#58296a;--green:#ff8fd0;--on:#1f0c29;--hi:#6d2383}}
+body.daria #clock{color:#d6297f}
+@media(prefers-color-scheme:dark){body.daria #clock{color:#c9a0ff}}
+[hidden]{display:none!important}
+#home h1{margin:15vh 0 24px;text-align:center}
+#home a,#back{display:block;text-decoration:none;font-weight:700}
+#home a{padding:30px;margin:14px 0;border-radius:16px;text-align:center;font-size:1.4rem;color:#fff;background:#12703a}
+#home a.d{background:linear-gradient(120deg,#d6297f,#7b2cbf)}
+#back{color:var(--green);margin-bottom:12px}
+#home h1{margin:7vh 0 4px;font-size:2rem}
+#home p{text-align:center;margin:0 0 22px;color:var(--mut)}
+#home a{position:relative;overflow:hidden;text-align:left;padding:26px 22px;min-height:170px;border-radius:26px;background:linear-gradient(135deg,#0b4d2c,#1f9d57);box-shadow:0 10px 24px #12703a55;transition:transform .15s}
+#home a.d{background:linear-gradient(135deg,#e0357f,#7b2cbf);box-shadow:0 10px 24px #9b2fae55}
+#home a:active{transform:scale(.97)}
+#home a b{display:block;font-size:1.9rem;line-height:1.2}
+#home a span{display:block;font-size:1rem;font-weight:500}
+#home a i{position:absolute;right:-6px;bottom:-14px;font-size:6.5rem;font-style:normal;transform:rotate(-10deg);opacity:.9}
+#home a em{display:inline-block;margin-top:22px;padding:8px 16px;border-radius:99px;background:#fff;color:#12703a;font-size:.95rem;font-style:normal}
+#home a.d em{color:#8b2fc9}
+#hero{display:flex;justify-content:space-between;align-items:center;padding:20px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#0b4d2c,#1f9d57)}
+body.daria #hero{background:linear-gradient(135deg,#e0357f,#7b2cbf)}
+#hero .mut{color:#fff}
+#emoji{font-size:3.2rem}
+@media(prefers-reduced-motion:reduce){#home a{transition:none}}
+#note select,#note input{font:inherit;padding:10px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-width:0}
+#adauga{display:grid;grid-template-columns:1fr 70px 80px;gap:6px;margin-bottom:8px}
+#note li{flex-wrap:wrap;align-items:center;gap:8px}
+#note li>span{flex:1;min-width:140px}
+#note li button{padding:4px 12px}
+#gcal{display:block;margin-top:20px;padding:14px;border-radius:10px;background:var(--green);color:var(--on);text-align:center;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<main id="home">
+<h1>Salut! 👋</h1>
+<p>Al cui orar deschidem?</p>
+<a href="#david"><b>Orar David</b><span>IX A Economic</span><em>Deschide</em><i aria-hidden="true">📈</i></a>
+<a class="d" href="#daria"><b>Orar Daria</b><span>IX D Veterinar</span><em>Deschide</em><i aria-hidden="true">🐾</i></a>
+</main>
+<main id="app" hidden>
+<a id="back" href="#start">Înapoi</a>
+<div id="hero"><div><div id="salut"></div><h1 id="titlu"></h1><div id="clasa" class="mut"></div></div><div id="emoji" aria-hidden="true"></div></div>
+<div id="clock">--:--:--</div>
+<div id="date" class="mut"></div>
+<div id="now" aria-live="polite"></div>
+<nav id="days"></nav>
+<ol id="list"></ol>
+<h2>Următoarele zile libere</h2>
+<ul id="free"></ul>
+<p class="mut">Ora afișată este ora României. Vacanța din februarie este cea anunțată pentru Ilfov; verifică la diriginte dacă apar schimbări.</p>
+<a id="gcal" target="_blank" rel="noopener" hidden>Abonează-te în Google Calendar</a>
+<section id="note" hidden>
+<h2>Notele mele</h2>
+<div id="adauga"><select id="materie" aria-label="Materia"></select><input id="nota" type="number" min="1" max="10" inputmode="numeric" placeholder="Nota" aria-label="Nota"><button id="pune">Adaugă</button></div>
+<ul id="lista"></ul>
+<p class="mut" id="stare">Notele noi se trec manual și se salvează în acest browser. Apasă pe o notă de două ori ca să o ștergi.</p>
+</section>
+</main>
+<script>
+// ORARUL: modifică aici dacă se schimbă
+const ORE=[["08:00","08:50"],["09:00","09:50"],["10:00","10:50"],["11:05","11:55"],["12:05","12:55"],["13:05","13:55"]];
+const DAVID={
+1:["Dezvoltare personală și consiliere în carieră","Religie","Limba română","Limba română","Biologie","Chimie"],
+2:["M2 Economia firmei (T)","Geografie","Limba română","Educație fizică și sport","M1 Inițiere în contabilitate (LT)"],
+3:["TIC","Limba engleză","Fizică","M2 Economia firmei (LT)","Matematică","M2 Economia firmei (T)"],
+4:["Educație pentru societate","M2 Economia firmei (LT)","Matematică","M3 Fundamentele calității (LT)","Educație muzicală / Educație vizuală","M3 Fundamentele calității (T)"],
+5:["M3 Fundamentele calității (LT)","Istorie","M1 Inițiere în contabilitate (T)","Limba franceză","Limba engleză","M1 Inițiere în contabilitate (LT)"]};
+const DARIA={
+1:["Biologie","Dezvoltare personală și consiliere în carieră","M2 Economia unităților agricole (LT)","M2 Economia unităților agricole (T)","M1 Mașini agricole și zootehnice (T)"],
+2:["Limba română","Limba română","Educație fizică și sport","Limba română","Educație pentru societate","Limba franceză"],
+3:["M1 Mașini agricole și zootehnice (LT)","M2 Economia unităților agricole (LT)","M1 Mașini agricole și zootehnice (T)","TIC","M1 Mașini agricole și zootehnice (IP)","Fizică"],
+4:["Matematică","Educație muzicală / Educație vizuală","M1 Mașini agricole și zootehnice (IP)","M1 Mașini agricole și zootehnice (LT)","Limba engleză","Geografie"],
+5:["Limba engleză","Religie","Istorie","Chimie","Matematică","M2 Economia unităților agricole (T)"]};
+const ELEVI={david:["Orar David","Clasa a IX-a A Economic",DAVID],daria:["Orar Daria","Clasa a IX-a D Veterinar",DARIA]};
+let ORAR=DAVID;
+// ZILE LIBERE 2026–2027: [început, sfârșit, nume]
+const LIBER=[
+["2026-10-05","2026-10-05","Ziua Educației"],
+["2026-10-24","2026-11-01","Vacanța de toamnă"],
+["2026-11-30","2026-11-30","Sfântul Andrei"],
+["2026-12-01","2026-12-01","Ziua Națională"],
+["2026-12-23","2027-01-10","Vacanța de iarnă"],
+["2027-02-22","2027-02-28","Vacanța de schi (Ilfov)"],
+["2027-04-24","2027-05-04","Vacanța de primăvară și Paște"],
+["2027-06-01","2027-06-01","Ziua Copilului"],
+["2027-06-19","2027-09-05","Vacanța de vară"]];
+
+const NUME=["Lu","Ma","Mi","Jo","Vi"];
+const $=id=>document.getElementById(id);
+const min=t=>+t.slice(0,2)*60 + +t.slice(3);
+const ro=d=>new Date(d+"T12:00Z").toLocaleDateString("ro-RO",{day:"numeric",month:"long",timeZone:"UTC"});
+let ales=null,azi="";
+
+function acum(){
+  const p={};
+  new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Bucharest",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"})
+    .formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+  const data=`${p.year}-${p.month}-${p.day}`;
+  return {data,ora:`${p.hour}:${p.minute}:${p.second}`,m:+p.hour*60 + +p.minute,zi:new Date(data+"T12:00Z").getUTCDay()};
+}
+
+function tick(){
+  const t=acum(),lib=LIBER.find(v=>t.data>=v[0]&&t.data<=v[1]);
+  const scoala=!lib&&ORAR[t.zi];
+  if(t.data!==azi){
+    azi=t.data;ales=ORAR[t.zi]?t.zi:1;
+    $("free").innerHTML=LIBER.filter(v=>v[1]>=t.data).map(v=>`<li><time>${ro(v[0])}${v[1]!==v[0]?" – "+ro(v[1]):""}</time><span>${v[2]}</span></li>`).join("")||"<li>Actualizează lista pentru anul următor.</li>";
+  }
+  $("clock").textContent=t.ora;
+  $("date").textContent=new Date(t.data+"T12:00Z").toLocaleDateString("ro-RO",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+  let msg="Weekend. Nu ai ore azi.",live=-1;
+  if(lib) msg=`Liber: ${lib[2]}, până pe ${ro(lib[1])}.`;
+  else if(scoala){
+    const i=scoala.findIndex((_,i)=>t.m<min(ORE[i][1]));
+    if(i<0) msg="Gata orele pe azi.";
+    else if(t.m>=min(ORE[i][0])){live=i;msg=`Acum: ${scoala[i]}. Mai sunt ${min(ORE[i][1])-t.m} min.`}
+    else msg=`Urmează: ${scoala[i]} la ${ORE[i][0]} (în ${min(ORE[i][0])-t.m} min).`;
+  }
+  $("now").textContent=msg;
+  $("days").innerHTML.length||NUME.forEach((n,i)=>{
+    const b=document.createElement("button");b.textContent=n;
+    b.onclick=()=>{ales=i+1;tick()};$("days").append(b);
+  });
+  [...$("days").children].forEach((b,i)=>b.setAttribute("aria-pressed",ales===i+1));
+  $("list").innerHTML=ORAR[ales].map((m,i)=>`<li class="${scoala&&ales===t.zi&&i===live?"live":""}"><time>${ORE[i][0]}–${ORE[i][1]}</time><span>${m}</span></li>`).join("");
+}
+const MATERII=[...new Set(Object.values(DAVID).flat().flatMap(m=>m.split(" / ")).map(m=>m.replace(/ \((T|LT)\)$/,"")))].sort((a,b)=>a.localeCompare(b,"ro"));
+MATERII.push("Purtare");
+MATERII.forEach(m=>$("materie").add(new Option(m,m)));
+// Note de pe fișa din EDUS
+let note={"Limba română":[7,8],"Limba engleză":[10,10],"Limba franceză":[8],"Matematică":[9],"Fizică":[10,8],"Biologie":[8],"Istorie":[9],"Geografie":[6],"Educație pentru societate":[8],"Educație fizică și sport":[9,10],"TIC":[10,8],"Educație muzicală":[10,10],"Educație vizuală":[10],"M1 Inițiere în contabilitate":[9,6],"M2 Economia firmei":[10,9,10],"M3 Fundamentele calității":[8],"Purtare":[10]};
+try{note=JSON.parse(localStorage.getItem("note-david-2"))||note}catch(e){}
+function salveaza(){
+  try{localStorage.setItem("note-david-2",JSON.stringify(note))}
+  catch(e){$("stare").textContent="Browserul nu permite salvarea. Notele dispar la închidere."}
+  scrie();
+}
+function scrie(){
+  $("lista").innerHTML="";
+  MATERII.filter(m=>note[m]&&note[m].length).forEach(m=>{
+    const li=document.createElement("li"),n=document.createElement("span"),med=note[m].reduce((a,b)=>a+b,0)/note[m].length;
+    n.textContent=`${m}: media ${med.toFixed(2)}`;li.append(n);
+    note[m].forEach((v,i)=>{
+      const b=document.createElement("button");b.textContent=v;
+      b.onclick=()=>{if(b.textContent==="Șterg?"){note[m].splice(i,1);salveaza()}else{b.textContent="Șterg?";setTimeout(()=>b.textContent=v,3000)}};
+      li.append(b);
+    });
+    $("lista").append(li);
+  });
+  if(!$("lista").children.length)$("lista").innerHTML="<li>Nicio notă încă. Adaugă prima notă.</li>";
+}
+$("pune").onclick=()=>{
+  const v=Number($("nota").value),m=$("materie").value;
+  if(!Number.isInteger(v)||v<1||v>10){$("nota").focus();return}
+  (note[m]=note[m]||[]).push(v);$("nota").value="";salveaza();
+};
+scrie();
+function arata(){
+  const k=location.hash.slice(1),e=ELEVI[k];
+  $("note").hidden=k!=="david";
+  // butonul apare doar pe site-ul de pe GitHub Pages, unde există și fișierul .ics
+  $("gcal").hidden=k!=="david"||!location.hostname.endsWith(".github.io");
+  if(!$("gcal").hidden)$("gcal").href="https://calendar.google.com/calendar/r?cid="+encodeURIComponent(new URL("orar-david.ics",location.href).href.replace(/^https:/,"webcal:"));$("home").hidden=!!e;$("app").hidden=!e;
+  document.body.classList.toggle("daria",k==="daria");
+  if(e){$("titlu").textContent=e[0];$("clasa").textContent=e[1];ORAR=e[2];azi="";tick();
+    const h=acum().m/60;
+    $("salut").textContent=(h>=5&&h<11?"Bună dimineața":h>=11&&h<18?"Bună ziua":"Bună seara")+", "+(k==="daria"?"Daria":"David")+"!";
+    $("emoji").textContent=k==="daria"?"🐾":"📈";
+    scrollTo(0,0);}
+}
+addEventListener("hashchange",arata);
+arata();setInterval(tick,1000);
+</script>
+</body>
+</html>
