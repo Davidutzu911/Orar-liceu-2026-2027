@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Orarul meu – IX A Economic</title>
+<title>Orar David și Daria</title>
 <style>
 :root{color-scheme:light dark;--bg:#eef3ee;--card:#fff;--ink:#14261c;--mut:#566b5e;--line:#cfdcd2;--green:#12703a;--on:#fff;--hi:#ffe27a}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1d15;--card:#172a1f;--ink:#eaf3ec;--mut:#9db4a5;--line:#2c4436;--green:#6ed694;--on:#0f1d15;--hi:#5c4b0c}}
@@ -22,12 +22,43 @@ li{display:flex;gap:14px;padding:11px 14px;border-bottom:1px solid var(--line)}
 li:last-child{border:0}
 li time{min-width:96px;color:var(--mut);font-variant-numeric:tabular-nums}
 li.live{background:var(--hi);font-weight:700}
+body.daria{--bg:#fdeef7;--card:#fff;--ink:#3b1147;--mut:#80558c;--line:#efcbe4;--green:#8b2fc9;--on:#fff;--hi:#ffc4e3}
+@media(prefers-color-scheme:dark){body.daria{--bg:#1f0c29;--card:#321440;--ink:#fbe9ff;--mut:#d3a9dd;--line:#58296a;--green:#ff8fd0;--on:#1f0c29;--hi:#6d2383}}
+body.daria #clock{color:#d6297f}
+@media(prefers-color-scheme:dark){body.daria #clock{color:#c9a0ff}}
+[hidden]{display:none!important}
+#home h1{margin:15vh 0 24px;text-align:center}
+#home a,#back{display:block;text-decoration:none;font-weight:700}
+#home a{padding:30px;margin:14px 0;border-radius:16px;text-align:center;font-size:1.4rem;color:#fff;background:#12703a}
+#home a.d{background:linear-gradient(120deg,#d6297f,#7b2cbf)}
+#back{color:var(--green);margin-bottom:12px}
+#home h1{margin:7vh 0 4px;font-size:2rem}
+#home p{text-align:center;margin:0 0 22px;color:var(--mut)}
+#home a{position:relative;overflow:hidden;text-align:left;padding:26px 22px;min-height:170px;border-radius:26px;background:linear-gradient(135deg,#0b4d2c,#1f9d57);box-shadow:0 10px 24px #12703a55;transition:transform .15s}
+#home a.d{background:linear-gradient(135deg,#e0357f,#7b2cbf);box-shadow:0 10px 24px #9b2fae55}
+#home a:active{transform:scale(.97)}
+#home a b{display:block;font-size:1.9rem;line-height:1.2}
+#home a span{display:block;font-size:1rem;font-weight:500}
+#home a i{position:absolute;right:-6px;bottom:-14px;font-size:6.5rem;font-style:normal;transform:rotate(-10deg);opacity:.9}
+#home a em{display:inline-block;margin-top:22px;padding:8px 16px;border-radius:99px;background:#fff;color:#12703a;font-size:.95rem;font-style:normal}
+#home a.d em{color:#8b2fc9}
+#hero{display:flex;justify-content:space-between;align-items:center;padding:20px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#0b4d2c,#1f9d57)}
+body.daria #hero{background:linear-gradient(135deg,#e0357f,#7b2cbf)}
+#hero .mut{color:#fff}
+#emoji{font-size:3.2rem}
+@media(prefers-reduced-motion:reduce){#home a{transition:none}}
 </style>
 </head>
 <body>
-<main>
-<h1>Orarul meu</h1>
-<div class="mut">Clasa a IX-a A Economic, Brănești</div>
+<main id="home">
+<h1>Salut! 👋</h1>
+<p>Al cui orar deschidem?</p>
+<a href="#david"><b>Orar David</b><span>IX A Economic</span><em>Deschide</em><i aria-hidden="true">📈</i></a>
+<a class="d" href="#daria"><b>Orar Daria</b><span>IX D Veterinar</span><em>Deschide</em><i aria-hidden="true">🐾</i></a>
+</main>
+<main id="app" hidden>
+<a id="back" href="#start">Înapoi</a>
+<div id="hero"><div><div id="salut"></div><h1 id="titlu"></h1><div id="clasa" class="mut"></div></div><div id="emoji" aria-hidden="true"></div></div>
 <div id="clock">--:--:--</div>
 <div id="date" class="mut"></div>
 <div id="now" aria-live="polite"></div>
@@ -40,12 +71,20 @@ li.live{background:var(--hi);font-weight:700}
 <script>
 // ORARUL: modifică aici dacă se schimbă
 const ORE=[["08:00","08:50"],["09:00","09:50"],["10:00","10:50"],["11:05","11:55"],["12:05","12:55"],["13:05","13:55"]];
-const ORAR={
+const DAVID={
 1:["Dezvoltare personală și consiliere în carieră","Religie","Limba română","Limba română","Biologie","Chimie"],
 2:["M2 Economia firmei (T)","Geografie","Limba română","Educație fizică și sport","M1 Inițiere în contabilitate (LT)"],
 3:["TIC","Limba engleză","Fizică","M2 Economia firmei (LT)","Matematică","M2 Economia firmei (T)"],
 4:["Educație pentru societate","M2 Economia firmei (LT)","Matematică","M3 Fundamentele calității (LT)","Educație muzicală / Educație vizuală","M3 Fundamentele calității (T)"],
 5:["M3 Fundamentele calității (LT)","Istorie","M1 Inițiere în contabilitate (T)","Limba franceză","Limba engleză","M1 Inițiere în contabilitate (LT)"]};
+const DARIA={
+1:["Biologie","Dezvoltare personală și consiliere în carieră","M2 Economia unităților agricole (LT)","M2 Economia unităților agricole (T)","M1 Mașini agricole și zootehnice (T)"],
+2:["Limba română","Limba română","Educație fizică și sport","Limba română","Educație pentru societate","Limba franceză"],
+3:["M1 Mașini agricole și zootehnice (LT)","M2 Economia unităților agricole (LT)","M1 Mașini agricole și zootehnice (T)","TIC","M1 Mașini agricole și zootehnice (IP)","Fizică"],
+4:["Matematică","Educație muzicală / Educație vizuală","M1 Mașini agricole și zootehnice (IP)","M1 Mașini agricole și zootehnice (LT)","Limba engleză","Geografie"],
+5:["Limba engleză","Religie","Istorie","Chimie","Matematică","M2 Economia unităților agricole (T)"]};
+const ELEVI={david:["Orar David","Clasa a IX-a A Economic",DAVID],daria:["Orar Daria","Clasa a IX-a D Veterinar",DARIA]};
+let ORAR=DAVID;
 // ZILE LIBERE 2026–2027: [început, sfârșit, nume]
 const LIBER=[
 ["2026-10-05","2026-10-05","Ziua Educației"],
@@ -97,7 +136,18 @@ function tick(){
   [...$("days").children].forEach((b,i)=>b.setAttribute("aria-pressed",ales===i+1));
   $("list").innerHTML=ORAR[ales].map((m,i)=>`<li class="${scoala&&ales===t.zi&&i===live?"live":""}"><time>${ORE[i][0]}–${ORE[i][1]}</time><span>${m}</span></li>`).join("");
 }
-tick();setInterval(tick,1000);
+function arata(){
+  const k=location.hash.slice(1),e=ELEVI[k];
+  $("home").hidden=!!e;$("app").hidden=!e;
+  document.body.classList.toggle("daria",k==="daria");
+  if(e){$("titlu").textContent=e[0];$("clasa").textContent=e[1];ORAR=e[2];azi="";tick();
+    const h=acum().m/60;
+    $("salut").textContent=(h>=5&&h<11?"Bună dimineața":h>=11&&h<18?"Bună ziua":"Bună seara")+", "+(k==="daria"?"Daria":"David")+"!";
+    $("emoji").textContent=k==="daria"?"🐾":"📈";
+    scrollTo(0,0);}
+}
+addEventListener("hashchange",arata);
+arata();setInterval(tick,1000);
 </script>
 </body>
 </html>
